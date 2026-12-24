@@ -3,8 +3,7 @@ import { SauceDemoPage } from './pages/sauce-demo.page';
 
 test('products can be sorted by price from low to high', async ({ page }) => {
   const sauceDemo = new SauceDemoPage(page);
-  await sauceDemo.loginAsStandardUser();
-
+await page.goto('/inventory.html');
   const sort = page.getByRole('combobox', { name: 'Sort products' });
   await sort.selectOption('lohi');
   await expect(sort).toHaveValue('lohi');

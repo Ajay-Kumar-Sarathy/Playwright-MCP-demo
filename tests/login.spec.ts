@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { SauceDemoPage } from './pages/sauce-demo.page';
-
+test.use({ storageState: { cookies: [], origins: [] } });
 const loginCases = [
   {
     name: 'locked-out user is rejected',

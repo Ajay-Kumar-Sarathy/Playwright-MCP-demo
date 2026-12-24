@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { SauceDemoPage } from './pages/sauce-demo.page';
-
+test.use({ storageState: { cookies: [], origins: [] } });
 test('BUG-123: Last Name input overwrites First Name', async ({ page }) => {
   test.fail();
   const sauceDemo = new SauceDemoPage(page);

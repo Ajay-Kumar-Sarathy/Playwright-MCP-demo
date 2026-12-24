@@ -12,7 +12,7 @@ function toCents(text: string): number {
 
 test('standard user can purchase the Sauce Labs Backpack',{ tag: '@smoke' }, async ({ page }) => {
   const sauceDemo = new SauceDemoPage(page);
-  await sauceDemo.loginAsStandardUser();
+await page.goto('/inventory.html');
   await sauceDemo.addBackpackAndOpenCart();
   await expect(
     page.getByRole('button', { name: 'View details for Sauce Labs Backpack' }),
