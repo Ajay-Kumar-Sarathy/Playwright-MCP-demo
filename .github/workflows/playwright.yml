@@ -17,7 +17,9 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run Playwright tests
+    - name: Run smoke tests
+      run: npx playwright test --grep "@smoke" --project=chromium --output=test-results/smoke
+    - name: Run all tests
       run: npx playwright test
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
