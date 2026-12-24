@@ -30,6 +30,9 @@ npx playwright test --grep "@smoke"       # smoke tests only
 npx playwright test --project=chromium    # Chromium only
 npx playwright show-report                # open the HTML report
 ```
+## Login reuse
+
+A setup project logs in once and saves the session to `playwright/.auth/user.json` (excluded from Git). Login and known-defect tests start logged out.
 
 ## Continuous integration
 
